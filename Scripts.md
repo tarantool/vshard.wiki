@@ -1,5 +1,3 @@
-## Scripts
-
 ### Disclaimer
 
 This page is intended for developers only! Please, make sure you know, what you're doing before running these scripts on production cluster.
