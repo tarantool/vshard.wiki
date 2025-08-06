@@ -178,7 +178,7 @@ return buckets
 </details>
 
 <details>
- <summary>Find callrw requests, which take more than 10 seconds</summary>
+ <summary>Find callrw requests, which take more than 10 seconds (DANGEROUS!)</summary>
 
 ```lua
 -- Measure latency of callrw
