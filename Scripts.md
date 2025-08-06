@@ -177,6 +177,42 @@ return buckets
 
 </details>
 
+<details>
+ <summary>Find callrw requests, which take more than 10 seconds</summary>
+
+```lua
+-- Measure latency of callrw
+old_vshard_router_callrw = vshard.router.callrw
+vshard.router.callrw = function(bucket_id, func, args, opts)
+    local fiber = require('fiber')
+    local json = require('json')
+    local log = require('log')
+
+    local start_time = fiber.clock()
+    local call_status, call_err =
+        old_vshard_router_callrw(bucket_id, func, args, opts)
+    local latency = fiber.clock() - start_time
+
+    if call_err ~= nil then
+        if latency > 10 then
+            log.warn('LATENCY: %.3f, request for %d bucket on %s func failed ' ..
+                     'with error %s', latency, bucket_id, func, call_err)
+        end
+        return call_status, call_err
+    end
+    if latency > 10 then
+        log.warn('LATENCY: %.3f, request for %d bucket on %s func succeeded',
+                  latency, bucket_id, func)
+    end
+    return call_status
+end
+
+-- Restore the function back.
+vshard.router.callrw =  old_vshard_router_callrw
+```
+
+</details>
+
 
 ### Any
 
