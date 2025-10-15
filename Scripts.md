@@ -65,6 +65,19 @@ return buckets
 </details>
 
 <details>
+ <summary>Drop all rw refs on storage (DANGEROUS!!!)</summary>
+
+```lua
+for _, tuple in box.space._bucket:pairs() do
+    if vshard.storage.internal.bucket_refs[tuple[1]] then
+        vshard.storage.internal.bucket_refs[tuple[1]].rw = 0
+    end
+end
+```
+
+</details>
+
+<details>
  <summary>Send N buckets to another replicaset prioritizing bucket without refs or with min number of refs</summary>
 
 ```lua
