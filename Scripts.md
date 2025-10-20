@@ -383,7 +383,7 @@ all_rw_refs = {};
 for rs_uuid, rs in pairs(vshard.router.internal.static_router.replicasets) do
     for r_uuid, r in pairs(rs.replicas) do
         if r_uuid ~= rs.master.uuid then
-            all_rw_refs[rs_uuid] =
+            all_rw_refs[r_uuid] =
                 r.conn:eval('refs = {}; for _, tuple in box.space._bucket:pairs() do if vshard.storage.internal.bucket_refs[tuple[1]] and vshard.storage.internal.bucket_refs[tuple[1]].rw > 0 then table.insert(refs, tuple[1]) end end; return refs')
         end
     end
